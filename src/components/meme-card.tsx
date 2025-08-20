@@ -4,7 +4,7 @@ import type { Meme } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Card, CardHeader, CardContent, CardFooter } from './ui/card';
 import { Button } from './ui/button';
-import { MessageCircle, Share2, Smile, ThumbsUp, Heart, Laugh } from 'lucide-react';
+import { MessageCircle, Share2, Smile, Laugh, Poo, Rocket } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
@@ -27,9 +27,9 @@ export function MemeCard({ meme }: MemeCardProps) {
   };
   
   const reactions = [
-    { icon: <ThumbsUp className="w-6 h-6" />, name: 'Like' },
-    { icon: <Heart className="w-6 h-6" />, name: 'Love' },
     { icon: <Laugh className="w-6 h-6" />, name: 'Haha' },
+    { icon: <Poo className="w-6 h-6" />, name: 'Poo' },
+    { icon: <Rocket className="w-6 h-6" />, name: 'Rocket' },
   ];
 
   return (
