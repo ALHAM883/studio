@@ -24,6 +24,7 @@ export default function RootLayout({
         />
         <meta name="theme-color" content="#1A1B1E" />
         <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+        <link rel="manifest" href="/manifest.json" />
       </head>
       <body className="font-body antialiased bg-background">
         {children}
