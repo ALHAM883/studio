@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster"
 export const metadata: Metadata = {
   title: 'ZEN G WORLD',
   description: 'The ultimate social media platform for memes.',
+  manifest: "/manifest.json",
 };
 
 export default function RootLayout({
@@ -21,6 +22,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@400;700&display=swap"
           rel="stylesheet"
         />
+        <meta name="theme-color" content="#1A1B1E" />
       </head>
       <body className="font-body antialiased bg-background">
         {children}
