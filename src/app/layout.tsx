@@ -5,7 +5,6 @@ import { Toaster } from "@/components/ui/toaster"
 export const metadata: Metadata = {
   title: 'ZEN G WORLD',
   description: 'The ultimate social media platform for memes.',
-  manifest: "/manifest.json",
 };
 
 export default function RootLayout({
