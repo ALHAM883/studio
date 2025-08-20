@@ -7,8 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { handleGenerateCaptionAction } from '@/app/actions';
-import { Loader2, UploadCloud, Wand2 } from 'lucide-react';
+import { handleGenerateCaptionAction, handleGeneratePoliticalCaptionAction } from '@/app/actions';
+import { Loader2, UploadCloud, Wand2, Mic } from 'lucide-react';
 import Image from 'next/image';
 
 export function MemeCreator() {
@@ -17,6 +17,7 @@ export function MemeCreator() {
   const [trendingTopic, setTrendingTopic] = useState('');
   const [caption, setCaption] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [loadingType, setLoadingType] = useState<'general' | 'political' | null>(null);
   const { toast } = useToast();
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -49,6 +50,7 @@ export function MemeCreator() {
       return;
     }
     setIsLoading(true);
+    setLoadingType('general');
     const result = await handleGenerateCaptionAction({ imageDataUri: imageData, trendingTopic });
     
     if (result.error) {
@@ -58,6 +60,30 @@ export function MemeCreator() {
       toast({ title: "Caption Generated!", description: "The AI has worked its magic." });
     }
     setIsLoading(false);
+    setLoadingType(null);
+  };
+  
+  const onGeneratePoliticalCaption = async () => {
+    if (!imageData || !trendingTopic) {
+      toast({
+        variant: "destructive",
+        title: "Missing fields",
+        description: "Please upload an image and provide a trending topic.",
+      });
+      return;
+    }
+    setIsLoading(true);
+    setLoadingType('political');
+    const result = await handleGeneratePoliticalCaptionAction({ imageDataUri: imageData, trendingTopic });
+    
+    if (result.error) {
+      toast({ variant: "destructive", title: "AI Error", description: result.error });
+    } else if (result.caption) {
+      setCaption(result.caption);
+      toast({ title: "Political Caption Generated!", description: "The AI has worked its magic." });
+    }
+    setIsLoading(false);
+    setLoadingType(null);
   };
 
   const handlePost = () => {
@@ -97,12 +123,18 @@ export function MemeCreator() {
         <div className="space-y-4 flex flex-col">
           <div>
             <Label htmlFor="topic">Trending Topic</Label>
-            <Input id="topic" placeholder="e.g., New JavaScript Framework" value={trendingTopic} onChange={(e) => setTrendingTopic(e.target.value)} />
+            <Input id="topic" placeholder="e.g., New JavaScript Framework, Election Debates" value={trendingTopic} onChange={(e) => setTrendingTopic(e.target.value)} />
           </div>
-          <Button onClick={onGenerateCaption} disabled={isLoading || !imagePreview || !trendingTopic} className="w-full bg-accent hover:bg-accent/90">
-            {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
-            Generate Caption with AI
-          </Button>
+          <div className="space-y-2">
+            <Button onClick={onGenerateCaption} disabled={isLoading || !imagePreview || !trendingTopic} className="w-full bg-accent hover:bg-accent/90">
+              {isLoading && loadingType === 'general' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
+              Generate Caption with AI
+            </Button>
+            <Button onClick={onGeneratePoliticalCaption} disabled={isLoading || !imagePreview || !trendingTopic} className="w-full">
+              {isLoading && loadingType === 'political' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Mic className="mr-2 h-4 w-4" />}
+              Generate Political Caption
+            </Button>
+          </div>
           <div className="flex-grow flex flex-col">
             <Label htmlFor="caption">Caption</Label>
             <Textarea id="caption" placeholder="Your generated or custom caption..." value={caption} onChange={(e) => setCaption(e.target.value)} rows={4} className="flex-grow resize-none" />
