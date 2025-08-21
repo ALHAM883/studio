@@ -27,8 +27,8 @@ export function MemeCard({ meme }: MemeCardProps) {
   };
   
   const reactions = [
-    { icon: <Smile className="w-6 h-6 text-yellow-400" />, name: 'Smile' },
-    { icon: <Laugh className="w-6 h-6 text-orange-500" />, name: 'Laugh' },
+    { icon: <Smile className="w-6 h-6 text-yellow-400 fill-yellow-400" />, name: 'Smile' },
+    { icon: <Laugh className="w-6 h-6 text-orange-500 fill-orange-500" />, name: 'Laugh' },
     { icon: <Heart className="w-6 h-6 text-red-500 fill-red-500" />, name: 'Love' },
   ];
 
