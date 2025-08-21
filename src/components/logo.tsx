@@ -11,27 +11,35 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
       {...props}
     >
       <defs>
-        <linearGradient
-          id="logo-gradient"
-          x1="50"
-          y1="0"
-          x2="50"
-          y2="100"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#A78BFA" />
-          <stop offset="1" stopColor="#34D399" />
+        <linearGradient id="grad1" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#84CC16" />
+          <stop offset="50%" stopColor="#F59E0B" />
+          <stop offset="100%" stopColor="#EF4444" />
+        </linearGradient>
+        <linearGradient id="grad2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#8B5CF6" />
+          <stop offset="50%" stopColor="#3B82F6" />
+          <stop offset="100%" stopColor="#14B8A6" />
         </linearGradient>
       </defs>
-      <circle cx="50" cy="50" r="48" stroke="url(#logo-gradient)" strokeWidth="4" />
       <path
-        d="M35 65C35 55 40 50 50 50C60 50 65 55 65 65"
-        stroke="hsl(var(--primary))"
-        strokeWidth="6"
-        strokeLinecap="round"
+        d="M50 2 L98 50 L50 98 L2 50 Z"
+        fill="transparent"
+        stroke="transparent"
       />
-      <circle cx="35" cy="40" r="5" fill="hsl(var(--primary))" />
-      <circle cx="65" cy="40" r="5" fill="hsl(var(--primary))" />
+      <path
+        d="M50,10 L90,50 L50,90 L10,50 L50,10 Z"
+        fill="transparent"
+        stroke="transparent"
+      />
+      <path
+        d="M12 50 L50 88 L50 65 C50 50 58 42 70 42 C70 42 70 42 70 42 L88 25 L50 12 L12 50Z"
+        fill="url(#grad1)"
+      />
+      <path
+        d="M88 50 L50 12 L50 35 C50 50 42 58 30 58 C30 58 30 58 30 58 L12 75 L50 88 L88 50Z"
+        fill="url(#grad2)"
+      />
     </svg>
   );
 }
